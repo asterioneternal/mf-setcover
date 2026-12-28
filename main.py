@@ -82,23 +82,6 @@ def solve_instance(u, subsets):
         L=(pc+mx-1)//mx
         if L>k:
             known_fail[rem]=k if f is None else max(f,k); return False
-        # packing LB: elements with pairwise-disjoint candidate families
-        lb=0; pm=rem
-        while pm:
-            b2=pm&-pm; lb+=1; blk=0
-            for i2 in elem_lists[b2]: blk|=sets[i2]
-            blk&=rem
-            pm&=~blk
-        if lb>k:
-            known_fail[rem]=k if f is None else max(f,k); return False
-        # top-k coverage sum must reach pc
-        if k<=n:
-            cs=[]
-            for i in range(n):
-                cs.append((sets[i]&rem).bit_count())
-            cs.sort(reverse=True)
-            if sum(cs[:k])<pc:
-                known_fail[rem]=k if f is None else max(f,k); return False
         bb=0; bl=1<<30; m2=rem
         while m2:
             b=m2&-m2; l=deg[b]

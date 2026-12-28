@@ -169,22 +169,21 @@ def _search(full, unc, sets):
             memo[rem] = k if prev is None else max(prev, k)
             return False
         if g == k:
-            # critical: each group must be fully covered by one distinct set
-            # choose group with fewest fully-covering sets
+            # critical: each group's representative needs its own set from a
+            # disjoint family; branch on the family with fewest options
             bg = None
             bcovs = None
             for b, blk in groups:
                 covs = []
                 for i in elem_lists[b]:
-                    if sets[i] & rem == blk and blk & ~sets[i] == 0:
-                        c = sets[i] & rem
-                        dup = False
-                        for c2 in covs:
-                            if c & ~c2 == 0:
-                                dup = True
-                                break
-                        if not dup:
-                            covs.append(c)
+                    c = sets[i] & rem
+                    dup = False
+                    for c2 in covs:
+                        if c & ~c2 == 0:
+                            dup = True
+                            break
+                    if not dup:
+                        covs.append(c)
                 if not covs:
                     memo[rem] = k if prev is None else max(prev, k)
                     return False

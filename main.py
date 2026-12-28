@@ -60,7 +60,7 @@ def solve_instance(u, subsets):
     known_fail={}; known_ok={}
     sys.setrecursionlimit(100000)
 
-    def dfs(rem,k):
+    def dfs(rem,k,sets=sets,elem_lists=elem_lists,deg=deg,known_fail=known_fail,known_ok=known_ok,n=n):
         if rem==0: return True
         if k==0: return False
         f=known_fail.get(rem)
@@ -89,18 +89,15 @@ def solve_instance(u, subsets):
             if l<=1: break
             m2^=b
         cands=elem_lists[bb]
+        budget=(k-1)*mx
         covs=[]
         for i in cands:
             c=sets[i]&rem
-            if not any(c&~c2==0 for c2 in covs): covs.append(c)
-        budget=(k-1)*mx
-        covs2=[]
-        for c in covs:
             left=pc-c.bit_count()
             if left and left>budget: continue
-            covs2.append(c)
-        covs2.sort(key=lambda c:-c.bit_count())
-        for c in covs2:
+            covs.append(c)
+        covs.sort(key=lambda c:-c.bit_count())
+        for c in covs:
             if dfs(rem&~c,k-1):
                 known_ok[rem]=k if o is None else min(o,k); return True
         known_fail[rem]=k if f is None else max(f,k)
